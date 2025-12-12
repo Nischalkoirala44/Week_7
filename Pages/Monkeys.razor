@@ -1,0 +1,78 @@
+﻿@page "/monkeys"
+
+<h2>Monkey List</h2>
+
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        @foreach (var m in monkeys)
+        {
+            <div style="
+                        width:250px;
+                        border:1px solid #ccc;
+                        padding:10px;
+                        border-radius:10px;
+                        box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+
+                <img src="@m.Image" alt="@m.Name"
+                     style="width:100%; height:150px; object-fit:cover; border-radius:8px;" />
+
+                <h3>@m.Name</h3>
+                <p>@m.Location</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    public class Monkey
+    {
+        public string Name { get; set; }
+        public string Location { get; set; }
+        public string Image { get; set; }
+    }
+
+    List<Monkey> monkeys = new()
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        },
+        new Monkey
+        {
+            Name = "Henry",
+            Location = "Phoenix",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg"
+        },
+        new Monkey
+        {
+            Name = "Red-shanked douc",
+            Location = "Vietnam",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/douc.jpg"
+        },
+        new Monkey
+        {
+            Name = "Mooch",
+            Location = "Seattle",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/Mooch.PNG"
+        },
+    };
+}
